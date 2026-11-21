@@ -22,5 +22,8 @@ manifest:
     - name: zmk-input-zoom
       remote: beekeeb
       revision: main
+    - name: cirque-input-module
+      remote: geeksville
+      revision: toucan
   self:
     path: config

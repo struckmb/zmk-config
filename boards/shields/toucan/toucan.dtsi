@@ -3,6 +3,7 @@
 #include <dt-bindings/zmk/input_transform.h>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/matrix_transform.h>
+#include <dt-bindings/zmk/pointing.h>
 #include <physical_layouts.dtsi>
 
 //#define TOUCAN_WIN_MODE
@@ -110,12 +111,18 @@
             track-remainders;
         };
 
-        is_touching_processor:is_touching_processor {
+        is_touching_processor: is_touching_processor {
             compatible = "zmk,input-processor-behaviors";
             #input-processor-cells = <0>;
+            codes = <INPUT_BTN_TOUCH>;
+            bindings = <&mo 4>; // <-- HIER DEINE GEWÜNSCHTE LAYER-NUMMER EINTRAGEN
+        };
 
-            codes = <INPUT_BTN_TOUCH>;      // watch for the 'touch' pseudo button
-            bindings  = <&mo 4>;            // Activate Layer 4 while held &mo 4
+        tap_click_processor: tap_click_processor {
+            compatible = "zmk,input-processor-behaviors";
+            #input-processor-cells = <0>;
+            codes = <INPUT_BTN_0>;
+            bindings = <&mkp LCLK>;
         };
 
         swipe_button_mapper: swipe_button_mapper {
@@ -129,7 +136,6 @@
 #endif
         };
     };
-
 
     split_inputs {
         #address-cells = <1>;
@@ -145,7 +151,8 @@
         compatible = "zmk,input-listener";
         status = "disabled";
         device = <&trackpad_split>;
-        input-processors = <&zip_xy_scaler 100 100>, <&zip_scroll_scaler 1 20>, <&zip_zoom_mapper>, <&is_touching_processor>, <&swipe_button_mapper>;
+        /* Geschwindigkeit auf 65% reduziert + Tap-Click aktiviert */
+        input-processors = <&zip_xy_scaler 65 100>, <&zip_scroll_scaler 1 20>, <&zip_zoom_mapper>, <&is_touching_processor>, <&tap_click_processor>, <&swipe_button_mapper>;
         scroller {
             layers = <2 3>;
             input-processors = <

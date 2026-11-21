@@ -13,11 +13,10 @@ ALL_KEYBOARDS=false
 CLEAN=false
 CLEAN_ALL=false
 TEST_MODE=false
-KEYBOARD=
 
 show_help() {
     cat <<EOF
-Usage: $(basename "$0") [options] <toucan|corne>
+Usage: $(basename "$0") [options] <keyboard>...
        $(basename "$0") -a [options]
        $(basename "$0") -c [-t]
 
@@ -34,7 +33,7 @@ Options:
   -r      Select the right side
   -t      Test mode: print commands without running them
 
-Keyboard: toucan or corne
+Keyboards: toucan, toucan2, corne
 EOF
 }
 
@@ -85,10 +84,10 @@ get_targets() {
     local keyboard side
 
     if "$ALL_KEYBOARDS"; then
-        keyboards=(toucan corne)
+        keyboards=(toucan toucan2 corne)
         sides=(left right)
     else
-        keyboards=("$KEYBOARD")
+        keyboards=("${KEYBOARDS[@]}")
         if "$BOTH_SIDES"; then
             sides=(left right)
         else
@@ -127,6 +126,18 @@ build_target() {
         toucan_right)
             board=seeeduino_xiao_ble
             shield="toucan_right rgbled_adapter"
+            west_args=()
+            cmake_args=("-DZMK_CONFIG=$ROOT_DIR/config" "-DSHIELD=$shield")
+            ;;
+        toucan2_left)
+            board=seeeduino_xiao_ble
+            shield="toucan2_left rgbled_adapter nice_view_gem"
+            west_args=(-S studio-rpc-usb-uart)
+            cmake_args=("-DZMK_CONFIG=$ROOT_DIR/config" "-DSHIELD=$shield" -DCONFIG_ZMK_STUDIO=y)
+            ;;
+        toucan2_right)
+            board=seeeduino_xiao_ble
+            shield="toucan2_right rgbled_adapter"
             west_args=()
             cmake_args=("-DZMK_CONFIG=$ROOT_DIR/config" "-DSHIELD=$shield")
             ;;
@@ -193,26 +204,32 @@ while (($#)); do
     esac
 done
 
-if ((${#POSITIONAL[@]} > 1)); then
-    error "Specify at most one keyboard."
-fi
-if ((${#POSITIONAL[@]} == 1)); then
-    KEYBOARD=${POSITIONAL[0]}
-fi
-if [[ -n "$KEYBOARD" && "$KEYBOARD" != toucan && "$KEYBOARD" != corne ]]; then
-    error "Unknown keyboard '$KEYBOARD'; choose toucan or corne."
-fi
+KEYBOARDS=()
+declare -A SEEN_KEYBOARDS=()
+for keyboard in "${POSITIONAL[@]}"; do
+    case "$keyboard" in
+        toucan|toucan2|corne)
+            if [[ -z "${SEEN_KEYBOARDS[$keyboard]:-}" ]]; then
+                KEYBOARDS+=("$keyboard")
+                SEEN_KEYBOARDS[$keyboard]=true
+            fi
+            ;;
+        *)
+            error "Unknown keyboard '$keyboard'; choose toucan, toucan2, or corne."
+            ;;
+    esac
+done
 if "$BOTH_SIDES" && "$SIDE_SPECIFIED"; then
     error "Option -b cannot be combined with -l or -r."
 fi
-if "$ALL_KEYBOARDS" && { [[ -n "$KEYBOARD" ]] || "$SIDE_SPECIFIED" || "$BOTH_SIDES" || [[ "$ACTION" == flash ]]; }; then
+if "$ALL_KEYBOARDS" && { ((${#KEYBOARDS[@]} > 0)) || "$SIDE_SPECIFIED" || "$BOTH_SIDES" || [[ "$ACTION" == flash ]]; }; then
     error "Option -a builds all keyboards and cannot be combined with a keyboard, side, or flash option."
 fi
-if [[ -z "$KEYBOARD" ]] && ! "$ALL_KEYBOARDS"; then
+if ((${#KEYBOARDS[@]} == 0)) && ! "$ALL_KEYBOARDS"; then
     if "$CLEAN" && ! "$SIDE_SPECIFIED" && ! "$BOTH_SIDES" && [[ "$ACTION" == build ]]; then
         CLEAN_ALL=true
     else
-        error "Specify a keyboard, or use -a to build all keyboards."
+        error "Specify one or more keyboards, or use -a to build all keyboards."
     fi
 fi
 
@@ -225,7 +242,7 @@ if ! "$TEST_MODE"; then
 fi
 
 if "$CLEAN_ALL"; then
-    TARGETS=(toucan_left toucan_right corne_left corne_right)
+    TARGETS=(toucan_left toucan_right toucan2_left toucan2_right corne_left corne_right)
 else
     mapfile -t TARGETS < <(get_targets)
 fi

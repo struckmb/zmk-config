@@ -1,0 +1,5 @@
+config SHIELD_TOUCAN2_LEFT
+    def_bool $(shields_list_contains,toucan2_left)
+
+config SHIELD_TOUCAN2_RIGHT
+    def_bool $(shields_list_contains,toucan2_right)

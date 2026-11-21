@@ -1,8 +1,8 @@
 #pragma once
 
-#include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/hid_usage.h>
 #include <dt-bindings/zmk/hid_usage_pages.h>
+#include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/modifiers.h>
 
 /* German-layout characters mapped to their physical HID key positions. */
@@ -36,7 +36,8 @@
 #define DE_AE APOS
 #define DE_OE SEMI
 #define DE_UE LBKT
-#define DE_SS MINUS
+#define DE_SZ MINUS
+#define DE_UCSZ RA(LS(DE_S))
 #define DE_COMMA COMMA
 #define DE_DOT DOT
 
@@ -64,7 +65,8 @@
 #define DE_SINGLE_QUOTE LS(BACKSLASH)
 #define DE_SQT DE_SINGLE_QUOTE
 #define DE_AT RA(Q)
-#define DE_HASH ZMK_HID_USAGE(HID_USAGE_KEY, HID_USAGE_KEY_KEYBOARD_BACKSLASH_AND_PIPE)
+#define DE_HASH                                                                \
+  ZMK_HID_USAGE(HID_USAGE_KEY, HID_USAGE_KEY_KEYBOARD_BACKSLASH_AND_PIPE)
 #define DE_UNDERSCORE LS(SLASH)
 #define DE_UNDER DE_UNDERSCORE
 #define DE_LEFT_BRACKET RA(N8)
@@ -86,7 +88,8 @@
 #define DE_LPAR DE_LEFT_PARENTHESIS
 #define DE_RIGHT_PARENTHESIS LS(N9)
 #define DE_RPAR DE_RIGHT_PARENTHESIS
-#define DE_LESS_THAN ZMK_HID_USAGE(HID_USAGE_KEY, HID_USAGE_KEY_KEYBOARD_NON_US_BACKSLASH_AND_PIPE)
+#define DE_LESS_THAN                                                           \
+  ZMK_HID_USAGE(HID_USAGE_KEY, HID_USAGE_KEY_KEYBOARD_NON_US_BACKSLASH_AND_PIPE)
 #define DE_LT DE_LESS_THAN
 #define DE_GREATER_THAN LS(DE_LESS_THAN)
 #define DE_GT DE_GREATER_THAN

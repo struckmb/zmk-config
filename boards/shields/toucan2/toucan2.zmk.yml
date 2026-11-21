@@ -1,0 +1,13 @@
+file_format: "1"
+id: toucan2
+name: Toucan2
+type: shield
+url: https://github.com/beekeeb/zmk-keyboard-toucan2/
+requires: [seeeduino_xiao_ble]
+features:
+  - keys
+  - display
+  - studio
+siblings:
+  - toucan2_left
+  - toucan2_right
