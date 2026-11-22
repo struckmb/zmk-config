@@ -5,24 +5,7 @@
 #include <dt-bindings/zmk/outputs.h>
 #include <dt-bindings/zmk/pointing.h>
 #include "keys_de.h"
-
-#define NOTED 0
-#define QWERT 1
-#define NUMS 2
-#define NAVI 3
-#define PNTR 4
-#define SYMB 5
-#define CONF 6
-
-#define SYSTEM_STUFF_LEFT                  &ext_power EP_TOG &sys_reset &bootloader
-#define SYSTEM_STUFF_RGHT                  &bootloader &sys_reset &ext_power EP_TOG
-#define _LAYER_SELECTORS_______            &none &none &to QWERT &to NOTED
-#define _BLUETOOTH_CONTROLS__________      &bt BT_CLR &bt BT_PRV &bt BT_SEL 0 &bt BT_NXT &out OUT_TOG
-#define _MOUSE_CONTROLS_UPPER_____________ &mkp MB4 &msc SCRL_DOWN &mmv MOVE_UP &msc SCRL_UP &mkp MB5
-#define _MOUSE_CONTROLS_LOWER_____________ &msc SCRL_LEFT &mmv MOVE_LEFT &mmv MOVE_DOWN &mmv MOVE_RIGHT &msc SCRL_RIGHT
-#define _MEDIA_CONTROLS______________      &kp C_RW &kp C_PREV &kp C_PP &kp C_NEXT &kp C_FF
-#define _SOUND_CONTROLS______________      &kp C_EJECT &kp C_VOL_DN &kp C_MUTE &kp C_VOL_UP &none
-#define _VIDEO_CONTROLS__                  &kp C_BRI_DN &kp C_BRI_AUTO &kp C_BRI_UP
+#include "common.keymap.h"
 
 &mt {
     flavor = "tap-preferred";
@@ -35,14 +18,6 @@
 
 / {
     behaviors {
-        nav_lt: nav_lt {
-            compatible = "zmk,behavior-hold-tap";
-            #binding-cells = <2>;
-            flavor = "hold-preferred";
-            tapping-term-ms = <200>;
-            bindings = <&mo>, <&kp>;
-        };
-
         ucsz: ucsz {
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
@@ -56,6 +31,14 @@
             flavor = "tap-preferred";
             tapping-term-ms = <200>;
             bindings = <&mo>, <&ucsz>;
+        };
+
+        nav_lt: nav_lt {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "hold-preferred";
+            tapping-term-ms = <200>;
+            bindings = <&mo>, <&kp>;
         };
     };
 
@@ -73,70 +56,70 @@
         noted {
             display-name = "NOTED";
             bindings = <
-                &mt LALT BSPC  &kp DE_Z   &kp DE_Y   &kp DE_U   &kp DE_A   &kp DE_Q     &kp DE_P   &kp DE_B   &kp DE_M   &kp DE_L   &kp DE_F   &mt LALT DE_J
-                &lt SYMB ESC   &mt LGUI C &mt LALT S &mt LSHFT I &mt LCTRL E &kp DE_O    &kp DE_D   &mt RCTRL T &mt RSHFT N &mt LALT R &mt RGUI H &sz_lt SYMB DE_SZ
-                &kp LSHFT   &lt PNTR DE_V &kp DE_X   &kp DE_UE  &kp DE_AE  &kp DE_OE    &kp DE_W   &kp DE_G   &kp DE_COMMA &kp DE_DOT &lt PNTR DE_K  &mt RCTRL K_APP
-                                                       &lt NAVI ESC &mt LGUI RET &lt NUMS TAB  &nav_lt NAVI BSPC &kp SPACE &lt NUMS DEL
+                NOTED_TOP_L    NOTED_TOP_R
+                NOTED_MID_L    NOTED_MID_R
+                NOTED_BOT_L    NOTED_BOT_R
+                BASE_THUMBS
             >;
         };
 
         qwert {
             display-name = "QWERT";
             bindings = <
-                &mt LALT BSPC  &kp DE_Q   &kp DE_W   &kp DE_E   &kp DE_R   &kp DE_T     &kp DE_Z   &kp DE_U   &kp DE_I   &kp DE_O   &kp DE_P   &mt LALT DE_UE
-                &lt SYMB ESC   &mt LGUI A &mt LALT S &mt LSHFT D &mt LCTRL F &kp DE_G    &kp DE_H   &mt RCTRL J &mt RSHFT K &mt LALT L &mt LGUI DE_OE &lt SYMB DE_AE
-                &kp LSHFT      &kp DE_Y   &kp DE_X   &kp DE_C   &kp DE_V   &kp DE_B     &kp DE_N   &kp DE_M   &kp DE_COMMA &kp DE_DOT &sz_lt PNTR DE_SZ  &mt RCTRL K_APP
-                                                       &lt NAVI ESC &mt LGUI RET &lt NUMS TAB  &nav_lt NAVI BSPC &kp SPACE &lt NUMS DEL
+                QWERT_TOP_L   QWERT_TOP_R
+                QWERT_MID_L   QWERT_MID_R
+                QWERT_BOT_L   QWERT_BOT_R
+                BASE_THUMBS
             >;
         };
 
         nums {
             display-name = "NUMS";
             bindings = <
-                &kp BSPC  &kp F1   &kp F2   &kp F3   &kp F4   &kp F5     &kp DE_STAR &kp N7   &kp N8   &kp N9   &kp DE_FSLH &kp DE_PND
-                &lt SYMB ESC   &mt LGUI F6 &mt LALT F7 &mt LSHFT F8 &mt LCTRL F9 &kp F10 &kp DE_PLUS &mt RCTRL N4 &mt RSHFT N5 &mt LALT N6 &mt RGUI DE_MINUS &kp DE_EURO
-                &kp LSHFT &kp F11  &kp F12  &kp F13  &kp F14  &kp F15    &kp DE_COLON &kp N1 &kp N2 &kp N3 &kp DE_SCLN &kp DE_CENT
-                                                    &trans &kp RET &trans  &kp DE_DOT &kp N0 &tog NAVI
+                NUMS_TOP_L   NUMS_TOP_R
+                NUMS_MID_L   NUMS_MID_R
+                NUMS_BOT_L   NUMS_BOT_R
+                NUMS_THUMBS
             >;
         };
 
         navi {
             display-name = "NAVI";
             bindings = <
-                &kp BSPC  &kp PG_UP &kp BSPC &kp UP   &kp DEL  &kp PG_DN   &kp DE_LDAQ &kp DE_LSAQ &kp DE_RSAQ &kp DE_RDAQ &kp DE_ACUTE &kp C_NEXT
-                &lt SYMB ESC   &kp HOME &kp LEFT &kp DOWN &kp RIGHT &kp END    &kp DE_DEG  &mt LCTRL DE_MDOT &mt LSHFT DE_SLQU &mt LALT DE_LSQU &mt LGUI DE_RSQU &kp C_PLAY
-                &kp LSHFT &kp CAPS &kp INS  &caps_word &kp K_APP &kp PSCRN &kp DE_NDSH &kp DE_MDSH &kp DE_DLQU &kp DE_LDQU &kp DE_RDQU &kp C_PREV
-                                                    &trans &kp RET &trans  &kp DE_SLNG &sk RALT &tog NUMS
+                NAVI_TOP_L  NAVI_TOP_R
+                NAVI_MID_L  NAVI_MID_R
+                NAVI_BOT_L  NAVI_BOT_R
+                NAVI_THUMBS 
             >;
         };
 
         mouse {
             display-name = "MOUSE";
             bindings = <
-                &trans _MOUSE_CONTROLS_UPPER_____________  &trans &trans &trans &trans &trans &trans
-                &trans _MOUSE_CONTROLS_LOWER_____________  &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans &trans &trans  &trans &trans &trans &trans &trans &trans
-                            &mkp MCLK &mkp LCLK &mkp RCLK  &mkp LCLK &mkp RCLK &mkp MCLK
+                MOUSE_TOP_L  MOUSE_TOP_R
+                MOUSE_MID_L  MOUSE_MID_R
+                MOUSE_BOT_L  MOUSE_BOT_R
+                MOUSE_THUMBS 
             >;
         };
 
         symb {
             display-name = "SYMB";
             bindings = <
-                &kp BSPC      &kp DE_ELLP &kp DE_UNDER &kp DE_LBKT &kp DE_RBKT &kp DE_CARET  &kp DE_EXCL &kp DE_LT   &kp DE_GT   &kp DE_EQUAL &kp DE_AMPS &kp DE_SLNG
-                &kp ESC       &kp DE_BSLH &kp DE_FSLH  &kp DE_LBRC &kp DE_RBRC &kp DE_STAR   &kp DE_QUESTION &kp DE_LPAR &kp DE_RPAR &kp DE_MINUS &kp DE_COLON &kp DE_AT
-                &kp LSHFT     &kp DE_HASH &kp DE_DOLLAR &kp DE_PIPE &kp DE_TILDE &kp DE_GRAVE &kp DE_PLUS &kp DE_PERCENT &kp DE_DQT &kp DE_SQT &kp DE_SCLN &kp DE_SECT
-                                                       &kp ESC &kp RET &kp LG(DE_CARET)  &kp DE_AT &kp SPACE &kp DE_SECT
+                SYMB_TOP_L  SYMB_TOP_R
+                SYMB_MID_L  SYMB_MID_R
+                SYMB_BOT_L  SYMB_BOT_R
+                SYMB_THUMBS 
             >;
         };
 
         config {
             display-name = "CONF";
             bindings = <
-                &bootloader _BLUETOOTH_CONTROLS__________  _MEDIA_CONTROLS______________ &bootloader
-                &sys_reset  _LAYER_SELECTORS_______ &none  _SOUND_CONTROLS______________ &sys_reset
-                &none       &none &none SYSTEM_STUFF_LEFT  SYSTEM_STUFF_RGHT &none &none &none
-                                       &none &trans &none  _VIDEO_CONTROLS__
+                CONF_TOP_L  CONF_TOP_R
+                CONF_MID_L  CONF_MID_R
+                CONF_BOT_L  CONF_BOT_R
+                CONF_THUMBS
             >;
         };
     };
