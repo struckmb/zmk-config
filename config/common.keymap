@@ -42,14 +42,6 @@
         };
     };
 
-    conditional_layers {
-        compatible = "zmk,conditional-layers";
-        conf_layer {
-            if-layers = <NAVI NUMS>;
-            then-layer = <CONF>;
-        };
-    };
-
     keymap {
         compatible = "zmk,keymap";
 
@@ -73,6 +65,36 @@
             >;
         };
 
+        _MAC_ {
+            display-name = "MAC N/Q";
+            bindings = <
+                MAC_TOP_L   MAC_TOP_R
+                MAC_MID_L   MAC_MID_R
+                MAC_BOT_L   MAC_BOT_R
+                MAC_THUMBS
+            >;
+        };
+
+        symb {
+            display-name = "SYMB";
+            bindings = <
+                SYMB_TOP_L  SYMB_TOP_R
+                SYMB_MID_L  SYMB_MID_R
+                SYMB_BOT_L  SYMB_BOT_R
+                SYMB_THUMBS 
+            >;
+        };
+
+        mouse {
+            display-name = "MOUSE";
+            bindings = <
+                MOUSE_TOP_L  MOUSE_TOP_R
+                MOUSE_MID_L  MOUSE_MID_R
+                MOUSE_BOT_L  MOUSE_BOT_R
+                MOUSE_THUMBS 
+            >;
+        };
+
         nums {
             display-name = "NUMS";
             bindings = <
@@ -90,26 +112,6 @@
                 NAVI_MID_L  NAVI_MID_R
                 NAVI_BOT_L  NAVI_BOT_R
                 NAVI_THUMBS 
-            >;
-        };
-
-        mouse {
-            display-name = "MOUSE";
-            bindings = <
-                MOUSE_TOP_L  MOUSE_TOP_R
-                MOUSE_MID_L  MOUSE_MID_R
-                MOUSE_BOT_L  MOUSE_BOT_R
-                MOUSE_THUMBS 
-            >;
-        };
-
-        symb {
-            display-name = "SYMB";
-            bindings = <
-                SYMB_TOP_L  SYMB_TOP_R
-                SYMB_MID_L  SYMB_MID_R
-                SYMB_BOT_L  SYMB_BOT_R
-                SYMB_THUMBS 
             >;
         };
 

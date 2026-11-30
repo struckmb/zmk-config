@@ -3,16 +3,17 @@
  */
 #define NOTED 0
 #define QWERT 1
-#define NUMS 2
-#define NAVI 3
+#define _MAC_ 2
+#define SYMB 3
 #define PNTR 4
-#define SYMB 5
-#define CONF 6
+#define NUMS 5
+#define NAVI 6
+#define CONF 7
 
 // clang-format off
 #define _SYSTEM_STUFF_L_____ &studio_unlock &sys_reset &bootloader
 #define _SYSTEM_STUFF_R_____ &bootloader &sys_reset &ext_power EP_TOG
-#define _LAYER_SELECTORS_______            &none &none &to QWERT &to NOTED
+#define _LAYER_SELECTORS_______            &tog _MAC_ &none &to QWERT &to NOTED
 #define _BLUETOOTH_CONTROLS__________      &bt BT_CLR &bt BT_PRV &bt BT_SEL 0 &bt BT_NXT &out OUT_TOG
 #define _MOUSE_CONTROLS_UPPER_____________ &mkp MB4 &msc SCRL_DOWN &mmv MOVE_UP &msc SCRL_UP &mkp MB5
 #define _MOUSE_CONTROLS_LOWER_____________ &msc SCRL_LEFT &mmv MOVE_LEFT &mmv MOVE_DOWN &mmv MOVE_RIGHT &msc SCRL_RIGHT
@@ -29,9 +30,16 @@
 #define BASE_TOP_ADD &kp BSPC
 #define BASE_MID_ADD &lt SYMB ESC
 #define BASE_BOT_ADD &kp LSHFT
-#define BASE_THUMBS_L &lt NAVI ESC &mt LGUI RET &lt NUMS TAB
-#define BASE_THUMBS_R &nav_lt NAVI BSPC &kp SPACE &lt NUMS DEL
-#define BASE_THUMBS BASE_THUMBS_L BASE_THUMBS_R
+
+// ==================================================================================
+// DIE GLOBALEN DAUMEN-BAUSTEINE
+// ==================================================================================
+// clang-format off
+#define BASE_THUMBS_L &lt NAVI ESC  &mt LCTRL RET  &lt NUMS TAB
+#define BASE_THUMBS_R &nav_lt NAVI  BSPC &kp SPACE &lt NUMS DEL
+#define BASE_THUMBS   BASE_THUMBS_L BASE_THUMBS_R
+#define ADD_THUMBS_L  &mo CONF      &trans         &mo CONF
+// clang-format on
 
 #define NOTED_TOP_L5 &kp DE_Z &kp DE_Y &kp DE_U &kp DE_A &kp DE_Q
 #define NOTED_MID_L5 &mt LGUI C &mt LALT S &mt LSHFT I &mt LCTRL E &kp DE_O
@@ -59,6 +67,23 @@
 #define QWERT_MID_R QWERT_MID_R5 &lt SYMB DE_AE
 #define QWERT_BOT_R QWERT_BOT_R5 &mt RCTRL K_APP
 
+// completely transparent layer, except the left middle thumb
+#define MAC_TOP_L5 FIVE_TRANS
+#define MAC_MID_L5 FIVE_TRANS
+#define MAC_BOT_L5 FIVE_TRANS
+#define MAC_TOP_R5 FIVE_TRANS
+#define MAC_MID_R5 FIVE_TRANS
+#define MAC_BOT_R5 FIVE_TRANS
+#define MAC_TOP_L &trans MAC_TOP_L5
+#define MAC_MID_L &trans MAC_MID_L5
+#define MAC_BOT_L &trans MAC_BOT_L5
+#define MAC_TOP_R MAC_TOP_R5 &trans
+#define MAC_MID_R MAC_MID_R5 &trans
+#define MAC_BOT_R MAC_BOT_R5 &trans
+#define MAC_THUMBS_L &trans &mt LGUI RET &trans
+#define MAC_THUMBS_R TRI_TRANS
+#define MAC_THUMBS MAC_THUMBS_L MAC_THUMBS_R
+
 // clang-format off
 #define NUMS_TOP_L5 &kp F1 &kp F2 &kp F3 &kp F4 &kp F5
 #define NUMS_MID_L5 &mt LGUI F6 &mt LALT F7 &mt LSHFT F8 &mt LCTRL F9 &kp F10
@@ -73,9 +98,8 @@
 #define NUMS_TOP_R NUMS_TOP_R5 &kp DE_PND
 #define NUMS_MID_R NUMS_MID_R5 &kp DE_EURO
 #define NUMS_BOT_R NUMS_BOT_R5 &kp DE_CENT
-#define NUMS_THUMBS_L &mo NAVI &kp RET &mo NUMS
-#define NUMS_THUMBS_R &kp DE_DOT &kp N0 &tog NAVI
-#define NUMS_THUMBS NUMS_THUMBS_L NUMS_THUMBS_R
+#define NUMS_THUMBS_R &kp DE_DOT &kp N0 &kp DE_COMMA
+#define NUMS_THUMBS ADD_THUMBS_L NUMS_THUMBS_R
 
 // clang-format off
 #define NAVI_TOP_L5 &kp PG_UP &kp BSPC &kp UP &kp DEL &kp PG_DN
@@ -91,9 +115,8 @@
 #define NAVI_TOP_R NAVI_TOP_R5 &none
 #define NAVI_MID_R NAVI_MID_R5 &none
 #define NAVI_BOT_R NAVI_BOT_R5 &none
-#define NAVI_THUMBS_L &mo NAVI &kp RET &mo NUMS
-#define NAVI_THUMBS_R &kp DE_SLNG &sk RALT &tog NUMS
-#define NAVI_THUMBS NAVI_THUMBS_L NAVI_THUMBS_R
+#define NAVI_THUMBS_R &kp DE_SECT &sk RALT &kp DE_SLNG
+#define NAVI_THUMBS ADD_THUMBS_L NAVI_THUMBS_R
 
 #define MOUSE_TOP_L5 _MOUSE_CONTROLS_UPPER_____________
 #define MOUSE_MID_L5 _MOUSE_CONTROLS_LOWER_____________
@@ -125,7 +148,7 @@
 #define SYMB_TOP_R SYMB_TOP_R5 &kp DE_SLNG
 #define SYMB_MID_R SYMB_MID_R5 &kp DE_AT
 #define SYMB_BOT_R SYMB_BOT_R5 &kp DE_SECT
-#define SYMB_THUMBS_L &trans &kp RET &kp LG(DE_CARET)
+#define SYMB_THUMBS_L &kp ESC &kp RET &kp LG(DE_CARET)
 #define SYMB_THUMBS_R &kp DE_AT &kp SPACE &kp DE_SECT
 #define SYMB_THUMBS SYMB_THUMBS_L SYMB_THUMBS_R
 
@@ -141,6 +164,8 @@
 #define CONF_TOP_R CONF_TOP_R5 &bootloader
 #define CONF_MID_R CONF_MID_R5 &sys_reset
 #define CONF_BOT_R CONF_BOT_R5 &none
-#define CONF_THUMBS_L TRI_TRANS
+// clang-format off
+#define CONF_THUMBS_L &tog CONF &trans &tog CONF
+// clang-format on
 #define CONF_THUMBS_R _VIDEO_CONTROLS__
 #define CONF_THUMBS CONF_THUMBS_L CONF_THUMBS_R
