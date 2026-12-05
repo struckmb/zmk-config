@@ -18,7 +18,7 @@
 #define _MOUSE_CONTROLS_UPPER_____________ &mkp MB4 &msc SCRL_DOWN &mmv MOVE_UP &msc SCRL_UP &mkp MB5
 #define _MOUSE_CONTROLS_LOWER_____________ &msc SCRL_LEFT &mmv MOVE_LEFT &mmv MOVE_DOWN &mmv MOVE_RIGHT &msc SCRL_RIGHT
 #define _MEDIA_CONTROLS______________      &kp C_RW &kp C_PREV &kp C_PP &kp C_NEXT &kp C_FF
-#define _SOUND_CONTROLS______________      &kp C_EJECT &kp C_VOL_DN &kp C_MUTE &kp C_VOL_UP &none
+#define _SOUND_CONTROLS______________      &kp C_EJECT &kp C_VOL_DN &kp C_MUTE &kp C_VOL_UP &kp C_AL_CONTROL_PANEL
 #define _VIDEO_CONTROLS__                  &kp C_BRI_DN &kp C_BRI_AUTO &kp C_BRI_UP
 // clang-format on
 
@@ -52,7 +52,7 @@
 #define NOTED_BOT_L BASE_BOT_ADD NOTED_BOT_L5
 #define NOTED_TOP_R NOTED_TOP_R5 &mt LALT DE_J
 #define NOTED_MID_R NOTED_MID_R5 &sz_lt SYMB DE_SZ
-#define NOTED_BOT_R NOTED_BOT_R5 &mt RCTRL K_APP
+#define NOTED_BOT_R NOTED_BOT_R5 &mt RSHFT K_APP
 
 #define QWERT_TOP_L5 &kp DE_Q &kp DE_W &kp DE_E &kp DE_R &kp DE_T
 #define QWERT_MID_L5 &mt LGUI A &mt LALT S &mt LSHFT D &mt LCTRL F &kp DE_G
@@ -65,7 +65,7 @@
 #define QWERT_BOT_L BASE_BOT_ADD QWERT_BOT_L5
 #define QWERT_TOP_R QWERT_TOP_R5 &mt LALT DE_UE
 #define QWERT_MID_R QWERT_MID_R5 &lt SYMB DE_AE
-#define QWERT_BOT_R QWERT_BOT_R5 &mt RCTRL K_APP
+#define QWERT_BOT_R QWERT_BOT_R5 &mt RSHFT K_APP
 
 // completely transparent layer, except the left middle thumb
 #define MAC_TOP_L5 FIVE_TRANS
