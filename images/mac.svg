@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 824 378" role="img" aria-labelledby="title desc">
+<title id="title">MAC – transparente Umschaltebene</title>
+<desc id="desc">ZMK-Belegung für MAC – transparente Umschaltebene; links außen nach innen, rechts innen nach außen. Die sechs Daumentasten sind in logischer Reihenfolge dargestellt.</desc>
+<style>text { font-family: system-ui, sans-serif; fill: #20232a; }
+.hand { font-size: 13px; font-weight: 700; letter-spacing: .08em; fill: #566174; }
+.key rect { fill: #f5f7fa; stroke: #667085; stroke-width: 1.5; rx: 7; }
+.key .label { font-size: 16px; font-weight: 650; text-anchor: middle; }
+.key .hint { font-size: 8px; text-anchor: middle; fill: #596579; }
+.thumb rect { fill: #eaf2ff; stroke: #5576a8; }
+.thumb .label { font-size: 14px; }
+.transparent rect { fill: #f1f2f4; stroke: #9aa1ab; stroke-dasharray: 3 3; }
+.inactive rect { fill: #fff7df; stroke: #b7791f; stroke-dasharray: 5 3; }
+.section { font-size: 12px; font-weight: 700; fill: #566174; }
+</style>
+<text class="hand" x="20" y="18">LINKE HAND · AUSSEN NACH INNEN</text>
+<text class="hand" x="428" y="18">RECHTE HAND · INNEN NACH AUSSEN</text>
+<g class="key transparent" transform="translate(20 30)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:16px">↧</text><text class="hint" x="28" y="43">transparent</text></g>
+<g class="key transparent" transform="translate(84 30)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:16px">↧</text><text class="hint" x="28" y="43">transparent</text></g>
+<g class="key transparent" transform="translate(148 30)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:16px">↧</text><text class="hint" x="28" y="43">transparent</text></g>
+<g class="key transparent" transform="translate(212 30)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:16px">↧</text><text class="hint" x="28" y="43">transparent</text></g>
+<g class="key transparent" transform="translate(276 30)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:16px">↧</text><text class="hint" x="28" y="43">transparent</text></g>
+<g class="key transparent" transform="translate(340 30)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:16px">↧</text><text class="hint" x="28" y="43">transparent</text></g>
+<g class="key transparent" transform="translate(428 30)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:16px">↧</text><text class="hint" x="28" y="43">transparent</text></g>
+<g class="key transparent" transform="translate(492 30)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:16px">↧</text><text class="hint" x="28" y="43">transparent</text></g>
+<g class="key transparent" transform="translate(556 30)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:16px">↧</text><text class="hint" x="28" y="43">transparent</text></g>
+<g class="key transparent" transform="translate(620 30)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:16px">↧</text><text class="hint" x="28" y="43">transparent</text></g>
+<g class="key transparent" transform="translate(684 30)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:16px">↧</text><text class="hint" x="28" y="43">transparent</text></g>
+<g class="key transparent" transform="translate(748 30)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:16px">↧</text><text class="hint" x="28" y="43">transparent</text></g>
+<g class="key transparent" transform="translate(20 94)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:16px">↧</text><text class="hint" x="28" y="43">transparent</text></g>
+<g class="key transparent" transform="translate(84 94)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:16px">↧</text><text class="hint" x="28" y="43">transparent</text></g>
+<g class="key transparent" transform="translate(148 94)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:16px">↧</text><text class="hint" x="28" y="43">transparent</text></g>
+<g class="key transparent" transform="translate(212 94)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:16px">↧</text><text class="hint" x="28" y="43">transparent</text></g>
+<g class="key transparent" transform="translate(276 94)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:16px">↧</text><text class="hint" x="28" y="43">transparent</text></g>
+<g class="key transparent" transform="translate(340 94)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:16px">↧</text><text class="hint" x="28" y="43">transparent</text></g>
+<g class="key transparent" transform="translate(428 94)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:16px">↧</text><text class="hint" x="28" y="43">transparent</text></g>
+<g class="key transparent" transform="translate(492 94)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:16px">↧</text><text class="hint" x="28" y="43">transparent</text></g>
+<g class="key transparent" transform="translate(556 94)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:16px">↧</text><text class="hint" x="28" y="43">transparent</text></g>
+<g class="key transparent" transform="translate(620 94)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:16px">↧</text><text class="hint" x="28" y="43">transparent</text></g>
+<g class="key transparent" transform="translate(684 94)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:16px">↧</text><text class="hint" x="28" y="43">transparent</text></g>
+<g class="key transparent" transform="translate(748 94)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:16px">↧</text><text class="hint" x="28" y="43">transparent</text></g>
+<g class="key transparent" transform="translate(20 158)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:16px">↧</text><text class="hint" x="28" y="43">transparent</text></g>
+<g class="key transparent" transform="translate(84 158)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:16px">↧</text><text class="hint" x="28" y="43">transparent</text></g>
+<g class="key transparent" transform="translate(148 158)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:16px">↧</text><text class="hint" x="28" y="43">transparent</text></g>
+<g class="key transparent" transform="translate(212 158)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:16px">↧</text><text class="hint" x="28" y="43">transparent</text></g>
+<g class="key transparent" transform="translate(276 158)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:16px">↧</text><text class="hint" x="28" y="43">transparent</text></g>
+<g class="key transparent" transform="translate(340 158)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:16px">↧</text><text class="hint" x="28" y="43">transparent</text></g>
+<g class="key transparent" transform="translate(428 158)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:16px">↧</text><text class="hint" x="28" y="43">transparent</text></g>
+<g class="key transparent" transform="translate(492 158)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:16px">↧</text><text class="hint" x="28" y="43">transparent</text></g>
+<g class="key transparent" transform="translate(556 158)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:16px">↧</text><text class="hint" x="28" y="43">transparent</text></g>
+<g class="key transparent" transform="translate(620 158)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:16px">↧</text><text class="hint" x="28" y="43">transparent</text></g>
+<g class="key transparent" transform="translate(684 158)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:16px">↧</text><text class="hint" x="28" y="43">transparent</text></g>
+<g class="key transparent" transform="translate(748 158)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:16px">↧</text><text class="hint" x="28" y="43">transparent</text></g>
+<text class="section" x="20" y="245">DAUMEN · LOGISCHE REIHENFOLGE, PHYSISCHE ANORDNUNG JE NACH TASTATUR VARIIERT</text>
+<text class="hand" x="20" y="276">LINKS · AUSSEN NACH INNEN</text>
+<text class="hand" x="428" y="276">RECHTS · INNEN NACH AUSSEN</text>
+<g class="key thumb transparent" transform="translate(20 286)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:14px">↧</text><text class="hint" x="28" y="43">transparent</text></g>
+<g class="key thumb" transform="translate(84 286)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:14px">Enter</text><text class="hint" x="28" y="43">GUI halten</text></g>
+<g class="key thumb transparent" transform="translate(148 286)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:14px">↧</text><text class="hint" x="28" y="43">transparent</text></g>
+<g class="key thumb transparent" transform="translate(428 286)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:14px">↧</text><text class="hint" x="28" y="43">transparent</text></g>
+<g class="key thumb transparent" transform="translate(492 286)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:14px">↧</text><text class="hint" x="28" y="43">transparent</text></g>
+<g class="key thumb transparent" transform="translate(556 286)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:14px">↧</text><text class="hint" x="28" y="43">transparent</text></g>
+</svg>
