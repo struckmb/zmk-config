@@ -1,0 +1,4 @@
+config ZMK_BEHAVIOR_BT_PROFILE_MOD
+    bool
+    default y
+    depends on ZMK_BEHAVIOR_HOLD_TAP

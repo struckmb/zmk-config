@@ -3,17 +3,16 @@
  */
 #define NOTED 0
 #define QWERT 1
-#define _MAC_ 2
-#define SYMB 3
+#define NUMS 2
+#define NAVI 3
 #define PNTR 4
-#define NUMS 5
-#define NAVI 6
-#define CONF 7
+#define SYMB 5
+#define CONF 6
 
 // clang-format off
 #define _SYSTEM_STUFF_L_____ &studio_unlock &sys_reset &bootloader
 #define _SYSTEM_STUFF_R_____ &bootloader &sys_reset &ext_power EP_TOG
-#define _LAYER_SELECTORS_______            &tog _MAC_ &none &to QWERT &to NOTED
+#define _LAYER_SELECTORS_______            &none &none &to QWERT &to NOTED
 #define _BLUETOOTH_CONTROLS__________      &bt BT_CLR &bt BT_PRV &bt BT_SEL 0 &bt BT_NXT &out OUT_TOG
 #define _MOUSE_CONTROLS_UPPER_____________ &mkp MB4 &msc SCRL_DOWN &mmv MOVE_UP &msc SCRL_UP &mkp MB5
 #define _MOUSE_CONTROLS_LOWER_____________ &msc SCRL_LEFT &mmv MOVE_LEFT &mmv MOVE_DOWN &mmv MOVE_RIGHT &msc SCRL_RIGHT
@@ -23,7 +22,6 @@
 // clang-format on
 
 #define DBL_NONE &none &none
-#define TRI_NONE &none DBL_NONE
 #define DBL_TRANS &trans &trans
 #define TRI_TRANS &trans DBL_TRANS
 #define FIVE_TRANS DBL_TRANS TRI_TRANS
@@ -35,7 +33,7 @@
 // DIE GLOBALEN DAUMEN-BAUSTEINE
 // ==================================================================================
 // clang-format off
-#define BASE_THUMBS_L &lt NAVI ESC  &mt LCTRL RET  &lt NUMS TAB
+#define BASE_THUMBS_L &lt NAVI ESC  &bpm RET  &lt NUMS TAB
 #define BASE_THUMBS_R &nav_lt NAVI  BSPC &kp SPACE &lt NUMS DEL
 #define BASE_THUMBS   BASE_THUMBS_L BASE_THUMBS_R
 #define ADD_THUMBS_L  &mo CONF      &trans         &mo CONF
@@ -66,23 +64,6 @@
 #define QWERT_TOP_R QWERT_TOP_R5 &mt LALT DE_UE
 #define QWERT_MID_R QWERT_MID_R5 &lt SYMB DE_AE
 #define QWERT_BOT_R QWERT_BOT_R5 &mt RSHFT K_APP
-
-// completely transparent layer, except the left middle thumb
-#define MAC_TOP_L5 FIVE_TRANS
-#define MAC_MID_L5 FIVE_TRANS
-#define MAC_BOT_L5 FIVE_TRANS
-#define MAC_TOP_R5 FIVE_TRANS
-#define MAC_MID_R5 FIVE_TRANS
-#define MAC_BOT_R5 FIVE_TRANS
-#define MAC_TOP_L &trans MAC_TOP_L5
-#define MAC_MID_L &trans MAC_MID_L5
-#define MAC_BOT_L &trans MAC_BOT_L5
-#define MAC_TOP_R MAC_TOP_R5 &trans
-#define MAC_MID_R MAC_MID_R5 &trans
-#define MAC_BOT_R MAC_BOT_R5 &trans
-#define MAC_THUMBS_L &trans &mt LGUI RET &trans
-#define MAC_THUMBS_R TRI_TRANS
-#define MAC_THUMBS MAC_THUMBS_L MAC_THUMBS_R
 
 // clang-format off
 #define NUMS_TOP_L5 &kp F1 &kp F2 &kp F3 &kp F4 &kp F5

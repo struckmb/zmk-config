@@ -1,0 +1,3 @@
+zephyr_library()
+zephyr_library_include_directories(${APPLICATION_SOURCE_DIR}/include)
+zephyr_library_sources_ifdef(CONFIG_ZMK_BEHAVIOR_BT_PROFILE_MOD src/behavior_bt_profile_mod.c)

@@ -1,0 +1,16 @@
+description: Mod-tap behavior that selects a modifier based on the active Bluetooth profile
+
+compatible: "zmk,behavior-bt-profile-mod"
+
+include: one_param.yaml
+
+properties:
+  default-modifier:
+    type: int
+    required: true
+  profile-modifier:
+    type: int
+    required: true
+  profile-indices:
+    type: array
+    required: true
