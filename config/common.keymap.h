@@ -112,7 +112,7 @@
 #define MOUSE_MID_R MOUSE_MID_R5 &none
 #define MOUSE_BOT_R MOUSE_BOT_R5 &none
 #define MOUSE_THUMBS_L &mkp MCLK &mkp LCLK &mkp RCLK
-#define MOUSE_THUMBS_R &mkp LCLK &mkp RCLK &mkp MCLK
+#define MOUSE_THUMBS_R &mkp LCLK &mkp MCLK &mkp RCLK
 #define MOUSE_THUMBS MOUSE_THUMBS_L MOUSE_THUMBS_R
 
 // clang-format off
@@ -124,8 +124,8 @@
 #define SYMB_BOT_R5 &kp DE_PLUS &kp DE_PERCENT &kp DE_DQT &kp DE_SQT &kp DE_SCLN
 // clang-format on
 #define SYMB_TOP_L BASE_TOP_ADD SYMB_TOP_L5
-#define SYMB_MID_L &kp ESC SYMB_MID_L5
-#define SYMB_BOT_L BASE_BOT_ADD SYMB_BOT_L5
+#define SYMB_MID_L &kp CAPS SYMB_MID_L5
+#define SYMB_BOT_L &caps_word SYMB_BOT_L5
 #define SYMB_TOP_R SYMB_TOP_R5 &kp DE_SLNG
 #define SYMB_MID_R SYMB_MID_R5 &kp DE_AT
 #define SYMB_BOT_R SYMB_BOT_R5 &kp DE_SECT

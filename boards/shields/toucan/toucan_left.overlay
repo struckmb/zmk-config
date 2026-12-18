@@ -43,10 +43,6 @@ nice_view_spi: &spi0 {
     ;
 };
 
-&trackpad_listener {
-    status = "okay";
-};
-
-&zip_zoom_mapper {
+&glidepoint_listener {
     status = "okay";
 };

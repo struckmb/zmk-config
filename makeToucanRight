@@ -1,0 +1,1 @@
+west build -p -d build/right -b seeeduino_xiao_ble -s zmk/app --   -DSHIELD="toucan_right"   -DZMK_CONFIG="/home/bjoern/dev/zmk-config/config" -DBOARD_ROOT=/home/bjoern/dev/zmk-keyboard-toucan

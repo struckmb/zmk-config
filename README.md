@@ -24,7 +24,9 @@ sendet den Buchstaben, Halten aktiviert den angegebenen Modifier.
 
 Auf beiden Grundebenen aktiviert die linke Escape-Taste beim Halten `SYMB`.
 Die Daumentasten aktivieren beim Halten `NAVI` oder `NUMS`; die mittlere linke
-Daumentaste sendet Enter beim Tippen und normalerweise Ctrl beim Halten.
+Daumentaste sendet Enter beim Tippen und beim Halten normalerweise Ctrl.
+Für das konfigurierte Bluetooth-Profil wird beim Halten stattdessen GUI
+gesendet.
 
 ## Profilabhängige Daumentaste
 
@@ -76,16 +78,15 @@ Systemfunktionen sowie die Auswahl von `NOTED` oder `QWERT`.
 
 Die Grafiken zeigen links außen nach innen und rechts innen nach außen. Die
 Daumentasten sind in logischer Reihenfolge dargestellt; ihre physische
-Anordnung kann je nach Tastatur abweichen. Gestrichelte graue Tasten sind
-transparent und lassen die darunterliegende Ebene durchscheinen. Gestrichelte
-orange Tasten haben keine Funktion. Hinweise in den Tasten beschreiben
-Tap-Hold-Verhalten.
+Anordnung kann je nach Tastatur abweichen. Die äußeren Spalten und die äußeren
+Daumentasten sind optional. Gestrichelte graue Tasten sind transparent oder
+haben keine Funktion. Gestrichelte orange Tasten kennzeichnen die optionalen
+Positionen. Hinweise in den Tasten beschreiben Tap-Hold-Verhalten.
 
 - `&lt LAYER KEY`: Tippen sendet `KEY`, Halten aktiviert `LAYER`.
 - `&mt MOD KEY`: Tippen sendet `KEY`, Halten aktiviert `MOD`.
 - `&mo LAYER`: Aktiviert die Ebene, solange die Taste gehalten wird.
 - `&tog LAYER`: Schaltet die Ebene ein oder aus.
 
-Die SVGs werden mit `python3 scripts/render_keymap_svgs.py` erzeugt. Wenn sich
-die Belegungen in `config/common.keymap.h` ändern, müssen die Diagrammdaten im
-Generator entsprechend aktualisiert werden.
+Die SVG-Diagramme liegen unter `images/` und werden bei Änderungen der
+Belegungen in `config/common.keymap.h` entsprechend aktualisiert.

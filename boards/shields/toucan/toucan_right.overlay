@@ -1,4 +1,10 @@
 #include "toucan.dtsi"
+#include <input/processors.dtsi>
+#include <dt-bindings/zmk/input_transform.h>
+
+&xiao_i2c {
+    status = "disabled";
+};
 
 &default_transform {
     col-offset = <6>;
@@ -26,43 +32,49 @@
     spi0_default: spi0_default {
         group1 {
             psels = <NRF_PSEL(SPIM_SCK, 1, 13)>,
-                    <NRF_PSEL(SPIM_MOSI, 1, 15)>,
-                    <NRF_PSEL(SPIM_MISO, 1, 14)>;
+                <NRF_PSEL(SPIM_MOSI, 1, 15)>,
+                <NRF_PSEL(SPIM_MISO, 1, 14)>;
         };
     };
 
-    spi0_sleep: spi0_sleep {
+     spi0_sleep: spi0_sleep {
         group1 {
             psels = <NRF_PSEL(SPIM_SCK, 1, 13)>,
                     <NRF_PSEL(SPIM_MOSI, 1, 15)>,
                     <NRF_PSEL(SPIM_MISO, 1, 14)>;
             low-power-enable;
-            bias-pull-down;
+            bias-pull-down; // minimize power leakage during sleep
         };
     };
+
 };
 
 &spi0 {
-    compatible = "nordic,nrf-spim";
-    status = "okay";
-    pinctrl-0 = <&spi0_default>;
-    pinctrl-1 = <&spi0_sleep>;
-    pinctrl-names = "default", "sleep";
-    cs-gpios = <&gpio0 3 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
-
-    glidepoint: trackpad@0 {
+   compatible = "nordic,nrf-spim";
+   status = "okay";
+   pinctrl-0 = <&spi0_default>;
+   pinctrl-1 = <&spi0_sleep>;
+   pinctrl-names = "default", "sleep";
+   cs-gpios = <&gpio0 3 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;  // pull-up to ensure CS is !asserted when asleep
+   glidepoint:  glidepoint@0 {
         compatible = "cirque,pinnacle";
         reg = <0>;
         spi-max-frequency = <1000000>;
         status = "okay";
-        dr-gpios = <&gpio0 2 GPIO_ACTIVE_HIGH>;
+        dr-gpios = <&gpio0 2 (GPIO_ACTIVE_HIGH)>;
         sensitivity = "2x";
         x-invert;
-        y-invert;
-        abs-rel-divisor = <1>;
+
+        // Optional: turning this on enables very aggressive power saving, after 5 seconds with no touches
+        // the trackpad will go to sleep.  It wakes up on touch, but there is a ~300ms delay.  Most users will find
+        // the standard behavior of 'put to sleep when zmk enters idle state (30 seconds without a keypress) feels better.
+      sleep;
     };
 };
 
-&trackpad_split {
+&glidepoint_split {
     device = <&glidepoint>;
+
+    // Optional
+    // input-processors = <&zip_xy_transform (INPUT_TRANSFORM_XY_SWAP | INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>;
 };
