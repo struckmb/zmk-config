@@ -14,7 +14,7 @@
 #define _SYSTEM_STUFF_R_____ &bootloader &sys_reset &ext_power EP_TOG
 #define _LAYER_SELECTORS_______            &none &none &to QWERT &to NOTED
 #define _BLUETOOTH_CONTROLS__________      &bt BT_CLR &bt BT_PRV &bt BT_SEL 0 &bt BT_NXT &out OUT_TOG
-#define _MOUSE_CONTROLS_UPPER_____________ &mkp MB4 &msc SCRL_DOWN &mmv MOVE_UP &msc SCRL_UP &mkp MB5
+#define _MOUSE_CONTROLS_UPPER_____________ &msc SCRL_DOWN &mkp MB4 &mmv MOVE_UP &mkp MB5 &msc SCRL_UP
 #define _MOUSE_CONTROLS_LOWER_____________ &msc SCRL_LEFT &mmv MOVE_LEFT &mmv MOVE_DOWN &mmv MOVE_RIGHT &msc SCRL_RIGHT
 #define _MEDIA_CONTROLS______________      &kp C_RW &kp C_PREV &kp C_PP &kp C_NEXT &kp C_FF
 #define _SOUND_CONTROLS______________      &kp C_EJECT &kp C_VOL_DN &kp C_MUTE &kp C_VOL_UP &kp C_AL_CONTROL_PANEL
