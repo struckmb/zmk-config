@@ -26,14 +26,14 @@
             profile-indices = <4>;
         };
 
-        ucsz: ucsz {
+        ucsz: uppercase_sz {
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp DE_SZ>, <&kp DE_UCSZ>;
             mods = <(MOD_LSFT|MOD_RSFT)>;
         };
 
-        sz_lt: sz_lt {
+        sz_lt: sz_hold_tap {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "tap-preferred";
@@ -41,87 +41,236 @@
             bindings = <&mo>, <&ucsz>;
         };
 
-        nav_lt: nav_lt {
+        nav_lt: navi_hold_tap {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "hold-preferred";
             tapping-term-ms = <200>;
             bindings = <&mo>, <&kp>;
         };
+
+#ifdef HAS_NO_OUTER_COLS
+        ltl: layer_tap_left {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <280>;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <150>;
+            bindings = <&mo>, <&kp>;
+            hold-trigger-key-positions = <KEYS_R>;
+            hold-trigger-on-release;
+        };
+
+        ltr: layer_tap_right {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <280>;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <150>;
+            bindings = <&mo>, <&kp>;
+            hold-trigger-key-positions = <KEYS_L>;
+            hold-trigger-on-release;
+        };
+#endif // HAS_NO_OUTER_COLS
+
+        hml: home_row_mod_left {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <280>;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <150>;
+            bindings = <&kp>, <&kp>;
+            hold-trigger-key-positions = <KEYS_R>;
+            hold-trigger-on-release;
+        };
+
+        hmr: home_row_mod_right {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <280>;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <150>;
+            bindings = <&kp>, <&kp>;
+            hold-trigger-key-positions = <KEYS_L>;
+            hold-trigger-on-release;
+        };
+
+        hml_s: home_row_mod_left_shift {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <80>;
+            bindings = <&kp>, <&kp>;
+            hold-trigger-key-positions = <KEYS_R>;
+            hold-trigger-on-release;
+        };
+
+        hmr_s: home_row_mod_right_shift {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <80>;
+            bindings = <&kp>, <&kp>;
+            hold-trigger-key-positions = <KEYS_L>;
+            hold-trigger-on-release;
+        };
+
     };
 
+    
+#ifdef HAS_NO_OUTER_COLS
+    combos {
+        compatible = "zmk,combos";
+
+        // --- NOTED Combos ---
+        combo_noted_j {
+            timeout-ms = <50>;
+            key-positions = <POS_RT3 POS_RT4>; // L + F
+            bindings = <&kp DE_J>;
+            layers = <NOTED>;
+            require-prior-idle-ms = <150>;
+        };
+
+        combo_noted_sz {
+            timeout-ms = <50>;
+            key-positions = <POS_RM3 POS_RM4>; // R + H
+            bindings = <&ucsz>;
+            layers = <NOTED>;
+            require-prior-idle-ms = <150>;
+        };
+
+        // --- QWERT Combos ---
+        combo_qwert_ue {
+            timeout-ms = <50>;
+            key-positions = <POS_RT3 POS_RT4>; // O + P
+            bindings = <&kp DE_UE>;
+            layers = <QWERT>;
+            require-prior-idle-ms = <150>;
+        };
+
+        combo_qwert_ae {
+            timeout-ms = <50>;
+            key-positions = <POS_RM3 POS_RM4>; // L + Ö
+            bindings = <&kp DE_AE>;
+            layers = <QWERT>;
+            require-prior-idle-ms = <150>;
+        };
+
+        // --- SYMB Combos ---
+        combo_symb_slng {
+            timeout-ms = <50>;
+            key-positions = <POS_RT3 POS_RT4>; // = + &
+            bindings = <&kp DE_SLNG>;
+            layers = <SYMB>;
+            require-prior-idle-ms = <150>;
+        };
+
+        combo_symb_at {
+            timeout-ms = <50>;
+            key-positions = <POS_RM3 POS_RM4>; // - + :
+            bindings = <&kp DE_AT>;
+            layers = <SYMB>;
+            require-prior-idle-ms = <150>;
+        };
+    };
+#endif // HAS_NO_OUTER_COLS
+
+#ifndef CUSTOM_KEYMAP
     keymap {
         compatible = "zmk,keymap";
 
         noted {
             display-name = "NOTED";
             bindings = <
-                NOTED_TOP_L    NOTED_TOP_R
-                NOTED_MID_L    NOTED_MID_R
-                NOTED_BOT_L    NOTED_BOT_R
-                BASE_THUMBS
+                BOARD_LAYOUT(
+                    BASE_TOP_ADD, NOTED_TOP_L, NOTED_TOP_R, NOTED_EXT_TR,
+                    BASE_MID_ADD, NOTED_MID_L, NOTED_MID_R, NOTED_EXT_MR,
+                    BASE_BOT_ADD, NOTED_BOT_L, NOTED_BOT_R, NOTED_EXT_BR,
+                    BASE_THUMBS
+                )
             >;
         };
 
         qwert {
             display-name = "QWERT";
             bindings = <
-                QWERT_TOP_L   QWERT_TOP_R
-                QWERT_MID_L   QWERT_MID_R
-                QWERT_BOT_L   QWERT_BOT_R
-                BASE_THUMBS
+                BOARD_LAYOUT(
+                    BASE_TOP_ADD, QWERT_TOP_L, QWERT_TOP_R, QWERT_EXT_TR,
+                    BASE_MID_ADD, QWERT_MID_L, QWERT_MID_R, QWERT_EXT_MR,
+                    BASE_BOT_ADD, QWERT_BOT_L, QWERT_BOT_R, QWERT_EXT_BR,
+                    BASE_THUMBS
+                )
             >;
         };
 
         nums {
             display-name = "NUMS";
             bindings = <
-                NUMS_TOP_L   NUMS_TOP_R
-                NUMS_MID_L   NUMS_MID_R
-                NUMS_BOT_L   NUMS_BOT_R
-                NUMS_THUMBS
+                BOARD_LAYOUT(
+                    BASE_TOP_ADD, NUMS_TOP_L, NUMS_TOP_R, NUMS_EXT_TR,
+                    BASE_MID_ADD, NUMS_MID_L, NUMS_MID_R, NUMS_EXT_MR,
+                    BASE_BOT_ADD, NUMS_BOT_L, NUMS_BOT_R, NUMS_EXT_BR,
+                    NUMS_THUMBS
+                )
             >;
         };
 
         navi {
             display-name = "NAVI";
             bindings = <
-                NAVI_TOP_L  NAVI_TOP_R
-                NAVI_MID_L  NAVI_MID_R
-                NAVI_BOT_L  NAVI_BOT_R
-                NAVI_THUMBS 
+                BOARD_LAYOUT(
+                    BASE_TOP_ADD, NAVI_TOP_L, NAVI_TOP_R, &none,
+                    BASE_MID_ADD, NAVI_MID_L, NAVI_MID_R, &none,
+                    BASE_BOT_ADD, NAVI_BOT_L, NAVI_BOT_R, &none,
+                    NAVI_THUMBS
+                )
             >;
         };
 
         mouse {
             display-name = "MOUSE";
             bindings = <
-                MOUSE_TOP_L  MOUSE_TOP_R
-                MOUSE_MID_L  MOUSE_MID_R
-                MOUSE_BOT_L  MOUSE_BOT_R
-                MOUSE_THUMBS 
+                BOARD_LAYOUT(
+                    BASE_TOP_ADD, MOUSE_TOP_L, MOUSE_TOP_R, &none,
+                    BASE_MID_ADD, MOUSE_MID_L, MOUSE_MID_R, &none,
+                    BASE_BOT_ADD, MOUSE_BOT_L, MOUSE_BOT_R, &none,
+                    MOUSE_THUMBS
+                )
             >;
         };
 
         symb {
             display-name = "SYMB";
             bindings = <
-                SYMB_TOP_L  SYMB_TOP_R
-                SYMB_MID_L  SYMB_MID_R
-                SYMB_BOT_L  SYMB_BOT_R
-                SYMB_THUMBS 
+                BOARD_LAYOUT(
+                    BASE_TOP_ADD, SYMB_TOP_L, SYMB_TOP_R, SYMB_EXT_TR,
+                    &kp CAPS,     SYMB_MID_L, SYMB_MID_R, SYMB_EXT_MR,
+                    &caps_word,   SYMB_BOT_L, SYMB_BOT_R, SYMB_EXT_BR,
+                    SYMB_THUMBS
+                )
             >;
         };
 
         config {
             display-name = "CONF";
             bindings = <
-                CONF_TOP_L  CONF_TOP_R
-                CONF_MID_L  CONF_MID_R
-                CONF_BOT_L  CONF_BOT_R
-                CONF_THUMBS
+                BOARD_LAYOUT(
+                    CONF_EXT_TR, CONF_TOP_L, CONF_TOP_R, CONF_EXT_TR,
+                    CONF_EXT_MR, CONF_MID_L, CONF_MID_R, CONF_EXT_MR,
+                    CONF_EXT_BR, CONF_BOT_L, CONF_BOT_R, CONF_EXT_BR,
+                    CONF_THUMBS
+                )
             >;
         };
-
     };
+
+#endif // CUSTOM_KEYMAP
 };
