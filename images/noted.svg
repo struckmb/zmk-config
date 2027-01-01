@@ -27,7 +27,7 @@
 <g class="key" transform="translate(556 30)"><rect width="56" height="54"/><text class="label" x="28" y="34" style="font-size:16px">M</text></g>
 <g class="key" transform="translate(620 30)"><rect width="56" height="54"/><text class="label" x="28" y="34" style="font-size:16px">L</text></g>
 <g class="key" transform="translate(684 30)"><rect width="56" height="54"/><text class="label" x="28" y="34" style="font-size:16px">F</text></g>
-<g class="key optional" transform="translate(748 30)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:16px">J</text><text class="hint" x="28" y="43">Alt halten</text></g>
+<g class="key optional" transform="translate(748 30)"><rect width="56" height="54"/><text class="label" x="28" y="34" style="font-size:16px">J</text></g>
 <g class="key optional" transform="translate(20 94)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:16px">Esc</text><text class="hint" x="28" y="43">SYMB halten</text></g>
 <g class="key" transform="translate(84 94)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:16px">C</text><text class="hint" x="28" y="43">GUI halten</text></g>
 <g class="key" transform="translate(148 94)"><rect width="56" height="54"/><text class="label" x="28" y="27" style="font-size:16px">S</text><text class="hint" x="28" y="43">Alt halten</text></g>

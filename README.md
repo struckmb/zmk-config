@@ -7,12 +7,44 @@ Belegungen sind in `config/common.keymap` und `config/common.keymap.h`
 zusammengefasst; die Tastatur-Keymaps binden diese gemeinsame Konfiguration
 ein.
 
+## Gemeinsame Keymap und Board-Layouts
+
+Alle Ebenen werden über `BOARD_LAYOUT(...)` aufgebaut. Das Makro trennt die
+logische Belegung von der physischen Tastenanzahl des Boards:
+
+- `LAYOUT_42` ist der Standard für 3x6+3 mit äußeren Spalten.
+- `LAYOUT_36` nutzt 3x5+3 und lässt die äußeren Spalten weg.
+
+`BOARD_LAYOUT` ist standardmäßig auf `LAYOUT_42` gesetzt. Für ein 36-Tasten-
+Board kann es vor dem Einbinden von `common.keymap` überschrieben werden:
+
+```dts
+#define BOARD_LAYOUT LAYOUT_36
+#include "common.keymap"
+```
+
+Für eine vollständig eigene Keymap kann `CUSTOM_KEYMAP` gesetzt werden. Dann
+stellt `common.keymap` weiterhin die gemeinsamen Behaviors und Makros bereit,
+definiert aber keine eigene `keymap`:
+
+```dts
+#define CUSTOM_KEYMAP
+#include "common.keymap"
+```
+
+Die Wrapper-Argumente sind zeilenweise `Ext-TL`, `Top-L`, `Top-R`, `Ext-TR`,
+`Ext-ML`, `Mid-L`, `Mid-R`, `Ext-MR`, `Ext-BL`, `Bot-L`, `Bot-R`, `Ext-BR`
+und `Daumen`. Die Makros `LAYOUT_42` und `LAYOUT_36` entscheiden, welche dieser
+Argumente in die physische Belegung übernommen werden.
+
 ## Grundebenen
 
 `NOTED` und `QWERT` sind die beiden auswählbaren Buchstabenebenen. Die
 Darstellung zeigt die ausgegebenen Zeichen auf einem deutschen Tastaturlayout.
-In der mittleren Buchstabenreihe sind die Tasten zusätzlich Mod-Taps: Tippen
-sendet den Buchstaben, Halten aktiviert den angegebenen Modifier.
+In der mittleren Buchstabenreihe sind die Tasten als „Timeless Home Row Mods“
+eingestellt: Tippen sendet den Buchstaben, Halten aktiviert den angegebenen
+Modifier. Sie werden erst nach einer vorausgehenden Taste aktiviert und
+reagieren nicht auf beidhändige Modifikator-Kombinationen.
 
 ### NOTED
 
@@ -40,6 +72,22 @@ Tap-Taste wird beim Aufruf übergeben, zum Beispiel `&bt_profile_mod RET`.
 Die Liste `profile-indices` ist nullbasiert: `<4>` bezeichnet BT-Profil 5.
 Weitere Mac-Profile lassen sich ergänzen, zum Beispiel `<3 4>` für die
 Profile 4 und 5.
+
+## Home-Row-Mod-Positionen
+
+Die Behaviors `hml` und `hmr` verwenden `KEYS_L` und `KEYS_R`, um zwischen
+linken und rechten Handpositionen zu unterscheiden. Die Standardwerte passen
+zu 3x6+3 beziehungsweise 42 Tasten:
+
+```dts
+#define KEYS_L 0 1 2 3 4 5 12 13 14 15 16 17 24 25 26 27 28 29
+#define KEYS_R 6 7 8 9 10 11 18 19 20 21 22 23 30 31 32 33 34 35
+```
+
+Für ein anderes Board können diese Makros vor dem Einbinden von
+`common.keymap` gesetzt werden. Die Positionen beziehen sich auf die
+tatsächliche Reihenfolge der Tasten in der finalen Keymap. Daumentasten sind
+absichtlich nicht enthalten.
 
 ## Weitere Ebenen
 
@@ -85,6 +133,8 @@ Positionen. Hinweise in den Tasten beschreiben Tap-Hold-Verhalten.
 
 - `&lt LAYER KEY`: Tippen sendet `KEY`, Halten aktiviert `LAYER`.
 - `&mt MOD KEY`: Tippen sendet `KEY`, Halten aktiviert `MOD`.
+- `&hml MOD KEY` / `&hmr MOD KEY`: Home Row Mods für die linke beziehungsweise
+  rechte Hand mit den konfigurierten Hold-Triggern.
 - `&mo LAYER`: Aktiviert die Ebene, solange die Taste gehalten wird.
 - `&tog LAYER`: Schaltet die Ebene ein oder aus.
 
