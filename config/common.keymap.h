@@ -44,8 +44,8 @@
 // VORDEFINIERTE POSITIONS-SETS FÜR TIMELESS HRMs & LAYER-TAPS
 // ==================================================================================
 // Standard-Split 3x6+3 (42 Tasten, z.B. Corne, Toucan)
-#define KEYS_L_3x6 0 1 2 3 4 5  12 13 14 15 16 17  24 25 26 27 28 29  36 37 38
-#define KEYS_R_3x6 6 7 8 9 10 11  18 19 20 21 22 23  30 31 32 33 34 35  39 40 41
+#define KEYS_L_3x6_3 0 1 2 3 4 5  12 13 14 15 16 17  24 25 26 27 28 29  36 37 38 39 40 41
+#define KEYS_R_3x6_3 6 7 8 9 10 11  18 19 20 21 22 23  30 31 32 33 34 35  36 37 38 39 40 41
 
 // Standard-Split 3x5+3 / 3x5+2 (36 bzw. 34 Tasten, z.B. Corne 5-Col, Sweep)
 #define KEYS_L_3x5 0 1 2 3 4  10 11 12 13 14  20 21 22 23 24
@@ -57,11 +57,11 @@
 
 // Fallbacks, falls das Board nichts eigenes definiert
 #ifndef KEYS_L
-  #define KEYS_L KEYS_L_3x6
+  #define KEYS_L KEYS_L_3x6_3
 #endif
 
 #ifndef KEYS_R
-  #define KEYS_R KEYS_R_3x6
+  #define KEYS_R KEYS_R_3x6_3
 #endif
 
 // ==================================================================================
